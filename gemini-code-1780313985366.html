@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우체국소포 마케팅 교육과정 - 오리엔테이션</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #003D82;
+            --secondary-color: #0066CC;
+            --accent-color: #FFB81C;
+            --success-color: #28A745;
+            --warning-color: #FFC107;
+            --danger-color: #DC3545;
+            --light-bg: #F8F9FA;
+            --text-dark: #2C3E50;
+            --border-color: #E1E8ED;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--light-bg);
+        }
+
+        /* 헤더 및 네비게이션 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* 모바일 메뉴 */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 0.3rem;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+        }
+
+        /* 환영 배너 */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: slideDown 0.8s ease;
+        }
+
+        .hero-banner p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .course-info {
+            background-color: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .course-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .course-info-item i {
+            width: 30px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        /* 메인 컨테이너 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* 섹션 스타일 */
+        section {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        section h2 i {
+            font-size: 1.6rem;
+        }
+
+        /* 시간표 스타일 */
+        .schedule-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .schedule-card {
+            background: linear-gradient(135deg, #F5F7FA 0%, #FFFFFF 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .schedule-card:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 4px 15px rgba(0,102,204,0.1);
+        }
+
+        .schedule-header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .schedule-items {
+            padding: 1.5rem;
+        }
+
+        .schedule-item {
+            padding: 1rem;
+            border-left: 4px solid var(--accent-color);
+            background-color: #FAFBFC;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .schedule-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .schedule-item:hover {
+            background-color: #F5F7FA;
+            transform: translateX(4px);
+        }
+
+        .time {
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .subject {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .location {
+            color: #6C757D;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        /* 시간표 테이블 스타일 */
+        .schedule-table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .schedule-table thead {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+        }
+
+        .schedule-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border: none;
+        }
+
+        .schedule-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #FAFBFC;
+        }
+
+        .schedule-table tbody tr:hover {
+            background-color: #F0F4F8;
+            transition: background-color 0.3s ease;
+        }
+
+        .schedule-table tbody tr:nth-child(even) {
+            background-color: #FFFFFF;
+        }
+
+        .schedule-table tbody tr:nth-child(even):hover {
+            background-color: #F0F4F8;
+        }
+
+        @media (max-width: 768px) {
+            .schedule-table {
+                font-size: 0.9rem;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 0.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .schedule-table {
+                font-size: 0.8rem;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 0.5rem;
+            }
+        }
+
+        /* 주의사항 */
+        .notice-box {
+            background-color: #FFF3CD;
+            border-left: 5px solid var(--warning-color);
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .notice-box h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .notice-box ul {
+            list-style: none;
+            padding-left: 1.5rem;
+        }
+
+        .notice-box li {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .notice-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        /* 아코디언 스타일 */
+        .accordion-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .accordion-item {
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 4px 15px rgba(0,102,204,0.1);
+        }
+
+        .accordion-header {
+            background: linear-gradient(135deg, #F5F7FA 0%, #FFFFFF 100%);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .accordion-header:hover {
+            background-color: #F0F4F8;
+        }
+
+        .accordion-header.active {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+            border-left-color: var(--accent-color);
+        }
+
+        .accordion-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .accordion-header h3 i {
+            font-size: 1.4rem;
+        }
+
+        .accordion-toggle {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active .accordion-toggle {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #FAFBFC;
+        }
+
+        .accordion-content-inner {
+            padding: 1.5rem;
+        }
+
+        .facility-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .facility-info:last-child {
+            margin-bottom: 0;
+        }
+
+        .facility-info h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .facility-info p {
+            margin-left: 1.5rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .facility-info ul {
+            margin-left: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        .facility-info li {
+            margin: 0.4rem 0;
+            color: #555;
+        }
+
+        /* 수료안내 스타일 */
+        .completion-info {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F5F7FA 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .completion-item {
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .completion-item h4 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .completion-item h4 i {
+            font-size: 1.3rem;
+        }
+
+        .completion-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .completion-item li {
+            padding: 0.7rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #555;
+            line-height: 1.8;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .completion-item li:last-child {
+            border-bottom: none;
+        }
+
+        .completion-item li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .completion-item strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* 생활관 안내 */
+        .dorm-info {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F5F7FA 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .dorm-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dorm-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .dorm-item strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 담임 정보 */
+        .instructor-card {
+            background: linear-gradient(135deg, #E8F4F8 0%, #F5F7FA 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+        }
+
+        .instructor-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .instructor-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .instructor-info p {
+            color: #6C757D;
+            margin: 0.5rem 0;
+        }
+
+        .contact-info {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 0.8rem 1.2rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* 버튼 스타일 */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,102,204,0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        /* 셔틀버스 정보 */
+        .shuttle-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .shuttle-card {
+            background: linear-gradient(135deg, #F5F7FA 0%, #FFFFFF 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .shuttle-card:hover {
+            border-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .shuttle-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .shuttle-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .shuttle-card {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .shuttle-card:active {
+            transform: scale(0.98);
+        }
+
+        .shuttle-count {
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 2px solid var(--border-color);
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        /* 모달 스타일 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 0;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .modal-close {
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s ease;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+            background-color: #F5F7FA;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* 탑승자 목록 아이템 */
+        .passenger-item {
+            background: white;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--secondary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        .passenger-item-info {
+            flex: 1;
+        }
+
+        .passenger-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .passenger-phone {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 0.2rem;
+        }
+
+        .passenger-delete {
+            background-color: #FFE8E8;
+            color: #DC3545;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .passenger-delete:hover {
+            background-color: #DC3545;
+            color: white;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-content {
+                width: 95%;
+            }
+
+            .modal-footer {
+                flex-direction: column;
+            }
+
+            .modal-footer button {
+                width: 100%;
+            }
+        }
+
+        /* 관리자 로그인 모달 스타일 */
+        #adminLoginModal .modal-content {
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        #adminLoginModal .modal-header {
+            background: linear-gradient(135deg, #DC3545 0%, #C82333 100%);
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* 애니메이션 */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            nav {
+                padding: 0 1rem;
+            }
+
+            .hero-banner h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-banner p {
+                font-size: 1rem;
+            }
+
+            .schedule-container {
+                grid-template-columns: 1fr;
+            }
+
+            .shuttle-info {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            section h2 {
+                font-size: 1.4rem;
+            }
+
+            .course-info-item {
+                font-size: 1rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            .accordion-header h3 {
+                font-size: 1rem;
+            }
+
+            .accordion-header h3 i {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-banner h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero-banner {
+                padding: 2rem 1rem;
+            }
+
+            section {
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .course-info {
+                padding: 1rem;
+            }
+
+            .schedule-item {
+                padding: 0.8rem;
+            }
+        }
+
+        /* 관리자 패널 스타일 */
+        .admin-tab {
+            background: none;
+            border: none;
+            padding: 1rem;
+            color: #666;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .admin-tab:hover {
+            color: var(--secondary-color);
+        }
+
+        .admin-tab.active {
+            color: var(--secondary-color);
+            border-bottom-color: var(--secondary-color);
+        }
+
+        .admin-tab-content {
+            animation: fadeIn 0.3s ease;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .admin-table thead {
+            background: linear-gradient(135deg, #F5F7FA 0%, #FFFFFF 100%);
+        }
+
+        .admin-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-table tbody tr:hover {
+            background-color: #F5F7FA;
+        }
+
+        .admin-table tbody tr:nth-child(even) {
+            background-color: #FAFBFC;
+        }
+
+        .admin-delete-btn {
+            background-color: #FFE8E8;
+            color: #DC3545;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .admin-delete-btn:hover {
+            background-color: #DC3545;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .admin-tab {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .admin-table {
+                font-size: 0.85rem;
+            }
+
+            .admin-table th,
+            .admin-table td {
+                padding: 0.7rem;
+            }
+        }
+
+        /* 초기화 버튼 스타일 */
+        #resetConfirmBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #resetConfirmBtn:not(:disabled) {
+            cursor: pointer;
+        }
+
+        #resetConfirmBtn:not(:disabled):hover {
+            background-color: #C82333 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220,53,69,0.3);
+        }
+
+        /* 테이블 스타일 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        table thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        table th, table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        table tbody tr:hover {
+            background-color: #F5F7FA;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #FAFBFC;
+        }
+
+        /* 스크롤 애니메이션 */
+        section {
+            animation: fadeIn 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        section:nth-child(1) { animation-delay: 0.1s; }
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.3s; }
+        section:nth-child(4) { animation-delay: 0.4s; }
+        section:nth-child(5) { animation-delay: 0.5s; }
+        section:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>우정인재개발원</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#schedule">시간표</a></li>
+                <li><a href="#facilities">시설안내</a></li>
+                <li><a href="#dorm">1인실신청안내</a></li>
+                <li><a href="#instructor">담임정보</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 환영 배너 -->
+    <div class="hero-banner">
+        <h1><i class="fas fa-envelope"></i> 우체국소포 마케팅</h1>
+        <p>우정인재개발원 입교를 환영합니다!</p>
+        <div class="course-info">
+            <div class="course-info-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span><strong>교육 기간:</strong> 2026년 6월 11일(목) ~ 6월 12일(금)</span>
+            </div>
+            <div class="course-info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span><strong>교육 장소:</strong> 우정인재개발원</span>
+            </div>
+            <div class="course-info-item">
+                <i class="fas fa-users"></i>
+                <span><strong>과정:</strong> 2일 집합 교육</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 강의 시간표 섹션 -->
+        <section id="schedule">
+            <h2><i class="fas fa-clock"></i> 강의 시간표</h2>
+            
+            <div class="accordion-container">
+                <!-- 1일차 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-calendar-check"></i> 1일차 (6월 11일, 목)</h3>
+                        <span class="accordion-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <div class="schedule-table-container">
+                                <table class="schedule-table">
+                                    <thead>
+                                        <tr>
+                                            <th>시간</th>
+                                            <th>과목</th>
+                                            <th>장소</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>10:00</strong></td>
+                                            <td>과정 오리엔테이션</td>
+                                            <td>321 강의실</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>11:00~11:50</strong></td>
+                                            <td>우편시장 동향분석</td>
+                                            <td>321 강의실</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>13:00~17:50</strong></td>
+                                            <td>현장방문</td>
+                                            <td>IMC 및 대전집중국</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2일차 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-calendar-check"></i> 2일차 (6월 12일, 금)</h3>
+                        <span class="accordion-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <div class="schedule-table-container">
+                                <table class="schedule-table">
+                                    <thead>
+                                        <tr>
+                                            <th>시간</th>
+                                            <th>과목</th>
+                                            <th>장소</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>09:00~09:50</strong></td>
+                                            <td>계약고객시스템 활용</td>
+                                            <td>258 전산실습실</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>10:00~10:50</strong></td>
+                                            <td>우체국 계약소포 업무처리지침</td>
+                                            <td>258 전산실습실</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>11:00~13:50</strong></td>
+                                            <td>소포마케팅 기법 및 스킬</td>
+                                            <td>321 강의실</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>14:00~14:50</strong></td>
+                                            <td>우체국소포 경쟁력 분석 및 공유</td>
+                                            <td>321 강의실</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 주의사항 -->
+            <div class="notice-box" style="margin-top: 1.5rem;">
+                <h4><i class="fas fa-exclamation-circle"></i> 주의사항</h4>
+                <ul>
+                    <li>수업시간에는 늦지 않도록 해 주세요.</li>
+                    <li>현장 견학 버스는 생활관 뒷편 승강장에서 탑승합니다.</li>
+                    <li>현장 견학 시간에는 편한 신발을 착용해 주세요.</li>
+                    <li>각 강의실 위치를 미리 확인하세요.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 수료안내 섹션 -->
+        <section id="completion">
+            <h2><i class="fas fa-certificate"></i> 수료안내</h2>
+            <p style="margin-bottom: 1.5rem; color: #6C757D;">교육과정 이수 기준입니다.</p>
+            <div class="completion-info">
+                <div class="completion-item">
+                    <h4><i class="fas fa-check-circle"></i> 수료기준</h4>
+                    <ul>
+                        <li><strong></strong>전체 교육시간의 80% 이상 출석</li>
+                        <li><strong></strong>결강, 퇴교시 소속기관 연락하여 사전 승인 받은 후 신청서를 작성하여 담임에게 제출</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 시설 안내 섹션 -->
+        <section id="facilities">
+            <h2><i class="fas fa-building"></i> 시설 안내</h2>
+            <p style="margin-bottom: 1.5rem; color: #6C757D;">각 시설을 클릭하여 이용시간과 안내사항을 확인하세요.</p>
+            
+            <div class="accordion-container">
+                <!-- 생활관 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-bed"></i> 생활관</h3>
+                        <span class="accordion-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <div class="facility-info">
+                                <h4><i class="fas fa-clock"></i> 이용시간</h4>
+                                <p>24시간 운영 (외출 시 22:00까지 복귀)</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-map-marker-alt"></i> 위치</h4>
+                                <p>3층~7층</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-info-circle"></i> 안내사항</h4>
+                                <ul>
+                                    <li>2인 1실 기본 원칙 (개인 사유로 1인 1실 신청 가능)</li>
+                                    <li>비치물품: 대야, 비누, 화장지, 슬리퍼, 드라이기 (기타 물품은 매점에서 개별 구입)</li>
+                                    <li>슬리퍼는 생활관 내에서만 착용</li>
+                                    <li>음주, 고성방가, 흡연, 음식물(배달음식) 반입 금지</li>
+                                    <li>생활관 내 남여호실 출입금지</li>
+                                    <li>생활 규칙을 준수해주시기 바랍니다.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 안내데스크 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-person-booth"></i> 안내데스크</h3>
+                        <span class="accordion-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <div class="facility-info">
+                                <h4><i class="fas fa-clock"></i> 운영시간</h4>
+                                <p>상시</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-map-marker-alt"></i> 위치</h4>
+                                <p>3층</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-info-circle"></i> 안내사항</h4>
+                                <ul>
+                                    <li>교육생 등록서에 서명 후 생활관 카드키 수령</li>
+                                    <li>강의장, 생활관, 식당 이용시 명찰 패용</li>
+                                    <li>외출, 외박 시 안내데스크에 등록</li>
+                                    <li>수료일(6월 12일) 12시 이후부터 안내데스크에 생활관 키 반납 가능</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 식당 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-utensils"></i> 식당</h3>
+                        <span class="accordion-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <div class="facility-info">
+                                <h4><i class="fas fa-clock"></i> 운영시간</h4>
+                                <p>조식 07:20~08:00 <br>중식 11:40~12:30 <br>석식 17:50~18:30</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-map-marker-alt"></i> 위치</h4>
+                                <p>2층</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-info-circle"></i> 안내사항</h4>
+                                <ul>
+                                    <li>식사시간 준수</li>
+                                    <li>식당 출입시 명찰 패용</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 매점 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-shop"></i> 매점</h3>
+                        <span class="accordion-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <div class="facility-info">
+                                <h4><i class="fas fa-clock"></i> 운영시간</h4>
+                                <p>08:00 ~ 22:00 <br> (원두커피는 08:30~18:00에만 이용 가능)</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-map-marker-alt"></i> 위치</h4>
+                                <p>3층</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-info-circle"></i> 취급 물품</h4>
+                                <ul>
+                                    <li>음료 및 간식류</li>
+                                    <li>생필품 및 위생용품</li>
+                                    <li>학용품</li>
+                                    <li>편의점 일반 물품</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 의무실 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-heart-pulse"></i> 의무실</h3>
+                        <span class="accordion-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <div class="facility-info">
+                                <h4><i class="fas fa-clock"></i> 운영시간</h4>
+                                <p>09:00 ~ 18:00</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-map-marker-alt"></i> 위치</h4>
+                                <p>3층</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-info-circle"></i> 제공 서비스</h4>
+                                <ul>
+                                    <li>기본 응급 치료 및 건강상담</li>
+                                    <li>의약품 제공</li>
+                                    <li>의무실 이용시간 외에는 안내데스크에 의약외품 비치</li>
+                                    <li>의약품은 안내데스크에 비치하지 않으므로 쉬는 시간에 미리 준비</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 북카페 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-book"></i> 북카페</h3>
+                        <span class="accordion-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <div class="facility-info">
+                                <h4><i class="fas fa-clock"></i> 운영시간</h4>
+                                <p>08:00 ~ 20:00</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-map-marker-alt"></i> 위치</h4>
+                                <p>본관 3층</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-info-circle"></i> 안내사항</h4>
+                                <ul>
+                                    <li>20시에 자동 잠김</li>
+                                    <li>비치된 도서는 북카페 내에서만 열람 가능</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 체육시설 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-dumbbell"></i> 체육시설</h3>
+                        <span class="accordion-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <div class="facility-info">
+                                <h4><i class="fas fa-info-circle"></i> 위치 및 운영시간</h4>
+                                <ul>
+                                    <li><strong>체력단련실:</strong> 생활관 2층 | 상시개방</li>
+                                    <li><strong>당구장:</strong> 3층 휴게실 | 08:00~22:00</li>
+                                    <li><strong>탁구장:</strong> 본관 1층 110호 | 08:00~22:00</li>
+                                    <li><strong>볼링장:</strong> 체육관 지하 1층 | 15:00~20:30</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우정박물관 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-museum"></i> 우정박물관</h3>
+                        <span class="accordion-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <div class="facility-info">
+                                <h4><i class="fas fa-clock"></i> 운영시간</h4>
+                                <p>월~금 09:00 ~ 18:00</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-map-marker-alt"></i> 위치</h4>
+                                <p>본관 1층</p>
+                            </div>
+                            <div class="facility-info">
+                                <h4><i class="fas fa-info-circle"></i> 안내사항</h4>
+                                <ul>
+                                    <li>한국 우정의 역사를 한눈에 볼 수 있는 공간</li>
+                                    <li>우표, 우편물 등 유물 전시</li>
+                                    <li>자유 시간에 방문 가능</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1인실 신청 안내 섹션 -->
+        <section id="dorm">
+            <h2><i class="fas fa-key"></i> 1인실 신청 안내</h2>
+            <div class="dorm-info">
+                <div class="dorm-item">
+                    <strong><i class="fas fa-info-circle"></i> 기본 원칙</strong> 생활관은 2인 1실을 기본 원칙으로 합니다.
+                </div>
+                <div class="dorm-item">
+                    <strong><i class="fas fa-info-circle"></i> 1인 1실 신청</strong> 개인 사유로 1인 1실 신청을 희망하시는 경우, 배정신청서를 작성하여 점심시간까지 담임에게 제출해야 합니다.
+                </div>
+                <div class="dorm-item">
+                    <strong><i class="fas fa-money-bill-wave"></i> 추가 요금</strong> 1박당 15,000원의 추가 요금이 발생합니다.
+                </div>
+                <div class="dorm-item">
+                    <strong><i class="fas fa-credit-card"></i> 입금 방법</strong> 신청 승인 후 문자로 안내된 계좌에 입금 처리됩니다.
+                </div>
+                <div class="dorm-item">
+                    <strong><i class="fas fa-check-circle"></i> 승인 후 절차</strong> 신청 승인된 교육생은 4시 이후 안내데스크에 방문하여 재배정을 진행합니다.
+                </div>
+            </div>
+        </section>
+
+        <!-- 셔틀버스 정보 섹션 -->
+        <section id="shuttle">
+            <h2><i class="fas fa-bus"></i> 셔틀버스 정보</h2>
+            <p style="margin-bottom: 1.5rem; color: #6C757D;">셔틀버스 탑승을 희망하시는 분은 하차장소를 선택해 주세요<br> 대중교통을 이용하시는 분은 미리 차표를 예매해주세요.</p>
+            
+            <div class="shuttle-info">
+                <div class="shuttle-card" onclick="openShuttleModal('천안역')">
+                    <div class="shuttle-icon"><i class="fas fa-train"></i></div>
+                    <h3>천안역</h3>
+                    <p>일반열차 탑승</p>
+                    <div class="shuttle-count"><span id="cheonan-count">0</span>명</div>
+                </div>
+                <div class="shuttle-card" onclick="openShuttleModal('버스터미널')">
+                    <div class="shuttle-icon"><i class="fas fa-bus-alt"></i></div>
+                    <h3>버스터미널</h3>
+                    <p>고속/시외버스 탑승</p>
+                    <div class="shuttle-count"><span id="bus-count">0</span>명</div>
+                </div>
+                <div class="shuttle-card" onclick="openShuttleModal('천안아산역(KTX)')">
+                    <div class="shuttle-icon"><i class="fas fa-train"></i></div>
+                    <h3>천안아산역(KTX)</h3>
+                    <p>KTX 탑승</p>
+                    <div class="shuttle-count"><span id="asanstation-count">0</span>명</div>
+                </div>
+            </div>
+
+            <div class="notice-box" style="margin-top: 1.5rem;">
+                <h4><i class="fas fa-bell"></i> 셔틀버스 출발 안내</h4>
+                <ul>
+                    <li><strong>출발 시간:</strong> 2026년 6월 12일(금) 15:20</li>
+                    <li><strong>출발 장소:</strong> 생활관 뒤편 승강장</li>
+                </ul>
+            </div>
+
+            <!-- 탑승자 현황 -->
+            <div style="margin-top: 2rem; padding: 1.5rem; background-color: #F5F7FA; border-radius: 8px; border: 2px solid var(--border-color);">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-user-check"></i> 탑승 희망자 현황
+                </h3>
+                <div id="shuttle-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div style="background: white; padding: 1rem; border-radius: 6px; border-left: 4px solid #FF6B6B;">
+                        <p style="margin: 0; color: #666; font-size: 0.9rem;"><i class="fas fa-train"></i> 천안역</p>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 1.3rem; font-weight: bold; color: #2C3E50;"><span id="summary-cheonan">0</span> 명</p>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 6px; border-left: 4px solid #4DABF7;">
+                        <p style="margin: 0; color: #666; font-size: 0.9rem;"><i class="fas fa-bus-alt"></i> 버스터미널</p>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 1.3rem; font-weight: bold; color: #2C3E50;"><span id="summary-bus">0</span> 명</p>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 6px; border-left: 4px solid #20C997;">
+                        <p style="margin: 0; color: #666; font-size: 0.9rem;"><i class="fas fa-train"></i> 천안아산역(KTX)</p>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 1.3rem; font-weight: bold; color: #2C3E50;"><span id="summary-asan">0</span> 명</p>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem; text-align: right;">
+                    <button class="btn btn-outline" onclick="openAdminModal()"><i class="fas fa-lock"></i> 관리자 패널</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 담임 정보 섹션 -->
+        <section id="instructor">
+            <h2><i class="fas fa-user-tie"></i> 담임 정보</h2>
+            <div class="instructor-card">
+                <div class="instructor-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="instructor-info">
+                    <h3>서수정 교수</h3>
+                    <p><strong>강의 분야:</strong> 국내우편</p>
+                    <p>교육생들의 성장을 위해 최선을 다하겠습니다.<br>궁금한 사항이 있으시면 언제든 연락주시기 바랍니다.</p>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i> 041-560-5231<br>
+                        <i class="fas fa-mobile-alt"></i> 010-4576-6648
+                    </div>
+                </div>
+            </div>
+          <div class="notice-box" style="margin-top: 1.5rem;">
+                <h4><i class="fas fa-question-circle"></i> 문의사항</h4>
+                <ul>
+                    <li>수업, 시설, 생활관 관련 문의는 담임교수에게 연락 주세요.</li>
+                    <li>긴급 상황 발생 시 위의 연락처로 즉시 연락 바랍니다.</li>
+                </ul>
+            </div>
+
+        </section>
+
+       <!-- 최종 안내 사항 -->
+        <section>
+            <h2><i class="fas fa-clipboard-list"></i> 최종 안내사항</h2>
+            
+            <div class="notice-box">
+                <h4><i class="fas fa-star"></i> 교육생 여러분께</h4>
+                <ul>
+                    <li>생활 규칙을 준수해주세요.</li>
+                    <li>교육 기간 동안 적극적인 참여를 부탁드립니다.</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 셔틀버스 신청 모달 (소속, 연락처 required 제거 및 placeholder 수정) -->
+    <div id="shuttleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-bus"></i> <span id="modal-target-title">천안역</span> 셔틀 신청</h2>
+                <span class="modal-close" onclick="closeShuttleModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="shuttleForm" onsubmit="submitShuttle(event)">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">성명 <span style="color: var(--danger-color);">*</span></label>
+                        <input type="text" id="passenger-name" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--border-color); border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">소속 관서 (선택)</label>
+                        <input type="text" id="passenger-dept" style="width: 100%; padding: 0.7rem; border: 1px solid var(--border-color); border-radius: 4px;" placeholder="예: 서울중앙 (선택사항)">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">연락처 (선택)</label>
+                        <input type="tel" id="passenger-phone" style="width: 100%; padding: 0.7rem; border: 1px solid var(--border-color); border-radius: 4px;" placeholder="예: 010-1234-5678 (선택사항)">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; padding: 0.8rem;">신청하기</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 관리자 로그인 모달 -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-lock"></i> 관리자 로그인</h2>
+                <span class="modal-close" onclick="closeAdminLoginModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">비밀번호</label>
+                    <input type="password" id="admin-password" style="width: 100%; padding: 0.7rem; border: 1px solid var(--border-color); border-radius: 4px;" placeholder="">
+                </div>
+                <button class="btn" onclick="checkAdminPassword()" style="width: 100%; background-color: var(--danger-color);">로그인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 관리자 패널 모달 -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);">
+                <h2><i class="fas fa-cogs"></i> 관리자 대시보드</h2>
+                <span class="modal-close" onclick="closeAdminModal()">&times;</span>
+            </div>
+            <div class="modal-body" style="padding: 0;">
+                <div style="display: flex; border-bottom: 1px solid var(--border-color); background-color: #F8F9FA;">
+                    <button class="admin-tab active" onclick="switchAdminTab('천안역')"><i class="fas fa-train"></i> 천안역</button>
+                    <button class="admin-tab" onclick="switchAdminTab('버스터미널')"><i class="fas fa-bus-alt"></i> 버스터미널</button>
+                    <button class="admin-tab" onclick="switchAdminTab('천안아산역(KTX)')"><i class="fas fa-train"></i> 천안아산역</button>
+                </div>
+                <div style="padding: 1.5rem; max-height: 50vh; overflow-y: auto;">
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>번호</th>
+                                    <th>성명</th>
+                                    <th>소속</th>
+                                    <th>연락처</th>
+                                    <th>관리</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-passenger-list">
+                                <!-- 데이터 동적 삽입 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="openResetConfirm()" style="color: var(--danger-color); border-color: var(--danger-color); margin-right: auto;">전체 데이터 초기화</button>
+                <button class="btn" onclick="closeAdminModal()">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 초기화 확인 모달 -->
+    <div id="resetConfirmModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; margin-top: 10%;">
+            <div class="modal-header" style="background: #DC3545;">
+                <h2><i class="fas fa-exclamation-triangle"></i> 경고: 데이터 전체 초기화</h2>
+                <span class="modal-close" onclick="closeResetConfirm()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="color: #666; margin-bottom: 1rem; line-height: 1.5;">
+                    이 작업은 복구할 수 없습니다.<br>
+                    현재 등록된 <strong>모든 셔틀버스 신청 현황</strong>이 영구히 삭제됩니다.
+                </p>
+                <div style="background-color: #FFF3CD; padding: 0.8rem; border-radius: 4px; border-left: 4px solid #FFC107; margin-bottom: 1rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.9rem; font-weight: 600;">
+                        <input type="checkbox" id="resetConfirmCheck"> 위 내용을 확인했으며, 초기화에 동의합니다.
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="resetConfirmBtn" onclick="resetShuttleData()" style="background-color: #DC3545;" disabled>네, 전부 삭제합니다</button>
+                <button class="btn btn-outline" onclick="closeResetConfirm()">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-university"></i> 우정인재개발원</p>
+            <p>우) 31068 충청남도 천안시 동남구 양지말1길 11-14 (유량동)</p>
+            <p>&copy; 2026 우정인재개발원. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 자바스크립트 -->
+    <script>
+        // 글로벌 상태 관리 (메모리 및 로컬스토리지 연동)
+        let currentTargetLocation = '';
+        let currentAdminTab = '천안역';
+        let isAdminLoggedIn = false;
+
+        let shuttleData = JSON.parse(localStorage.getItem('shuttleData')) || {
+            '천안역': [],
+            '버스터미널': [],
+            '천안아산역(KTX)': []
+        };
+
+        // 초기 구동
+        document.addEventListener('DOMContentLoaded', function() {
+            updateShuttleCount();
+            
+            // 모바일 메뉴 토글
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            if(hamburger) {
+                hamburger.addEventListener('click', () => {
+                    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                });
+            }
+        });
+
+        // 알림 기능
+        function showNotification(message) {
+            alert(message);
+        }
+
+        // 아코디언 토글 함수
+        function toggleAccordion(element) {
+            element.classList.toggle('active');
+            const content = element.nextElementSibling;
+            
+            if (content.style.maxHeight && content.style.maxHeight !== "0px") {
+                content.style.maxHeight = "0px";
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+
+        // 셔틀버스 신청 모달 제어
+        function openShuttleModal(location) {
+            currentTargetLocation = location;
+            document.getElementById('modal-target-title').innerText = location;
+            document.getElementById('shuttleModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeShuttleModal() {
+            document.getElementById('shuttleModal').classList.remove('show');
+            document.getElementById('shuttleForm').reset();
+            document.body.style.overflow = 'auto';
+        }
+
+        // 셔틀버스 등록 서브밋 (성명만 필수 항목으로 체크하도록 변경)
+        function submitShuttle(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('passenger-name').value.trim();
+            const dept = document.getElementById('passenger-dept').value.trim();
+            const phone = document.getElementById('passenger-phone').value.trim();
+
+            // 성명만 필수 데이터로 유효성 검사 실행
+            if(!name) {
+                showNotification('성명을 입력해주세요.');
+                return;
+            }
+
+            const newPassenger = {
+                id: Date.now(),
+                name: name,
+                dept: dept ? dept : '-', // 입력 안 했을 경우 대시(-) 표시
+                phone: phone ? phone : '-', // 입력 안 했을 경우 대시(-) 표시
+                date: new Date().toLocaleString('ko-KR')
+            };
+
+            shuttleData[currentTargetLocation].push(newPassenger);
+            localStorage.setItem('shuttleData', JSON.stringify(shuttleData));
+
+            updateShuttleCount();
+            closeShuttleModal();
+            showNotification(`${currentTargetLocation}행 셔틀버스 탑승 신청이 완료되었습니다.`);
+        }
+
+        // 카운트 UI 업데이트
+        function updateShuttleCount() {
+            const cheonan = shuttleData['천안역'] ? shuttleData['천안역'].length : 0;
+            const bus = shuttleData['버스터미널'] ? shuttleData['버스터미널'].length : 0;
+            const asan = shuttleData['천안아산역(KTX)'] ? shuttleData['천안아산역(KTX)'].length : 0;
+
+            if(document.getElementById('cheonan-count')) document.getElementById('cheonan-count').innerText = cheonan;
+            if(document.getElementById('bus-count')) document.getElementById('bus-count').innerText = bus;
+            if(document.getElementById('asanstation-count')) document.getElementById('asanstation-count').innerText = asan;
+
+            if(document.getElementById('summary-cheonan')) document.getElementById('summary-cheonan').innerText = cheonan;
+            if(document.getElementById('summary-bus')) document.getElementById('summary-bus').innerText = bus;
+            if(document.getElementById('summary-asan')) document.getElementById('summary-asan').innerText = asan;
+        }
+
+        // 관리자 인증 로직
+        function openAdminModal() {
+            if (isAdminLoggedIn) {
+                showAdminPanel();
+            } else {
+                document.getElementById('adminLoginModal').classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.remove('show');
+            document.getElementById('admin-password').value = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function checkAdminPassword() {
+            const pw = document.getElementById('admin-password').value;
+            if (pw === '1234') {
+                isAdminLoggedIn = true;
+                closeAdminLoginModal();
+                showAdminPanel();
+            } else {
+                showNotification('비밀번호가 일치하지 않습니다. (초기번호: 1234)');
+            }
+        }
+
+        // 관리자 패널 활성화
+        function showAdminPanel() {
+            document.getElementById('adminModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+            updateAdminPanel();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 탭 전환
+        function switchAdminTab(location) {
+            currentAdminTab = location;
+            const tabs = document.querySelectorAll('.admin-tab');
+            tabs.forEach(tab => {
+                if(tab.innerText.includes(location.substring(0,3))) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            updateAdminPanel();
+        }
+
+        // 관리자 명단 렌더링
+        function updateAdminPanel() {
+            const tbody = document.getElementById('admin-passenger-list');
+            if(!tbody) return;
+            
+            tbody.innerHTML = '';
+
+            const list = shuttleData[currentAdminTab] || [];
+
+            if(list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#999; padding: 2rem;">등록된 신청자가 없습니다.</td></tr>`;
+                return;
+            }
+
+            list.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${item.name}</strong></td>
+                    <td>${item.dept}</td>
+                    <td>${item.phone}</td>
+                    <td><button class="admin-delete-btn" onclick="deletePassenger(${item.id})">삭제</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 특정인 명단 삭제
+        function deletePassenger(id) {
+            if(confirm('해당 탑승객의 신청 데이터를 삭제하시겠습니까?')) {
+                shuttleData[currentAdminTab] = shuttleData[currentAdminTab].filter(p => p.id !== id);
+                localStorage.setItem('shuttleData', JSON.stringify(shuttleData));
+                updateShuttleCount();
+                updateAdminPanel();
+                showNotification('삭제가 완료되었습니다.');
+            }
+        }
+
+        // 전체 데이터 초기화 절차
+        function openResetConfirm() {
+            document.getElementById('resetConfirmModal').classList.add('show');
+            const check = document.getElementById('resetConfirmCheck');
+            if(check) check.checked = false;
+            const btn = document.getElementById('resetConfirmBtn');
+            if(btn) btn.disabled = true;
+        }
+
+        function closeResetConfirm() {
+            document.getElementById('resetConfirmModal').classList.remove('show');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const resetCheckbox = document.getElementById('resetConfirmCheck');
+            const resetBtn = document.getElementById('resetConfirmBtn');
+
+            if (resetCheckbox) {
+                resetCheckbox.addEventListener('change', function() {
+                    resetBtn.disabled = !this.checked;
+                });
+            }
+        });
+
+        function resetShuttleData() {
+            shuttleData['천안역'] = [];
+            shuttleData['버스터미널'] = [];
+            shuttleData['천안아산역(KTX)'] = [];
+
+            localStorage.removeItem('shuttleData');
+
+            updateShuttleCount();
+            updateAdminPanel();
+            closeResetConfirm();
+
+            showNotification('신청 현황이 초기화되었습니다.');
+            
+            setTimeout(() => {
+                updateAdminPanel();
+            }, 500);
+        }
+
+        // 모달창 외부 클릭 시 닫기 기능
+        document.addEventListener('click', function(event) {
+            const modals = ['shuttleModal', 'adminLoginModal', 'adminModal', 'resetConfirmModal'];
+            modals.forEach(id => {
+                const modal = document.getElementById(id);
+                if (event.target === modal) {
+                    if(id === 'shuttleModal') closeShuttleModal();
+                    else if(id === 'adminLoginModal') closeAdminLoginModal();
+                    else if(id === 'adminModal') closeAdminModal();
+                    else if(id === 'resetConfirmModal') closeResetConfirm();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
